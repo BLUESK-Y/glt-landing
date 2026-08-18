@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+
+/*
+ * Design system: shape/type language is "Cinematic Industrial" (decided via
+ * Stitch AI) — square corners instead of rounded panels, 1px borders as the
+ * depth cue instead of shadows, Archivo Narrow headlines, mono uppercase
+ * labels. Rounding is kept only for things that are genuinely circular
+ * (status dots, spinners, icon badges) — never for card/panel/button
+ * containers.
+ *
+ * Color is our own: true black ground rather than Stitch's warm olive-black.
+ * Signal yellow is unchanged either way — it was already GLT's brand accent
+ * before Stitch ever saw a brief.
+ */
+@theme {
+  --color-ink: #08080a;
+  --color-well: #0c0c10;
+  --color-panel: #101014;
+  --color-panel-2: #16161c;
+  --color-hover: #1c1c24;
+  --color-line: #26262e;
+  --color-line-soft: #1a1a21;
+  --color-line-bright: #3c3c48;
+
+  --color-text: #f2f2ee;
+  --color-muted: #8a8a95;
+  --color-dim: #5a5a64;
+
+  --color-signal: #efe81b;
+  --color-signal-bright: #fff83a;
+  --color-on-signal: #0a0a00;
+  --color-verify: #3fd98b;
+  --color-flag: #ff5a47;
+
+  --font-display: 'Archivo Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Sticky nav is 80px; keep anchored sections clear of it. */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    /* Bold condensed text at high contrast against near-black is where
+       Windows' ClearType subpixel rendering shows the most colour fringing
+       — this asks the browser to prioritise sharp glyph shapes over the
+       (already-small) rendering speed gain elsewhere. */
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-on-signal);
+  }
+
+  /* Hide the scrollbar on drag-scrolled rails without losing scrollability. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1140px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-dim);
+    font-weight: 700;
+  }
+
+  /* Faint diagonal light rake behind the closing CTA. */
+  .rake::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(70% 60% at 78% 22%, rgba(239, 232, 27, 0.09), transparent 62%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 2px, transparent 2px, transparent 8px);
+  }
+
+  /* Faint graph-paper grid behind the hero — mission-control backdrop. */
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .grid-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(70% 60% at 78% 22%, rgba(239, 232, 27, 0.09), transparent 62%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

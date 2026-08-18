@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+
+# Raw frames pulled out of the pitch deck; only the optimised WebP in
+# client/public/assets is checked in.
+tools/out/
